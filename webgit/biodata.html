@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Biodata / Resume</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            margin: 0;
+            background: #f5f7fa;
+            padding: 28px
+        }
+
+        .sheet {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 26px;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(20, 40, 80, 0.06);
+        }
+
+        header {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 10px;
+            background: #e8f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #063a78
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 22px
+        }
+
+        .meta p {
+            margin: 4px 0;
+            color: #4b5563
+        }
+
+        .section {
+            margin-top: 18px
+        }
+
+        .two {
+            display: flex;
+            gap: 18px
+        }
+
+        .two>div {
+            flex: 1
+        }
+
+        .skills span {
+            display: inline-block;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #e6edf8;
+            margin: 6px 6px 0 0;
+            font-size: 13px
+        }
+
+        .print-btn {
+            float: right;
+            padding: 8px 12px;
+            background: #0b76ff;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700
+        }
+
+        @media print {
+            .print-btn {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sheet">
+        <a class="print-btn" href="#" onclick="window.print();return false;">Print</a>
+        <header>
+            <div class="avatar">ME</div>
+            <div>
+                <h1>Rafiya Begum</h1>
+                <div class="meta">
+                    <p>Course: 2nd PUC &nbsp; | &nbsp; Reg No: 12345</p>
+                    <p>Email: rafiya@example.com &nbsp; | &nbsp; Phone: 9876543210</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="section">
+            <h3>Objective</h3>
+            <p>To complete the Web Tech Lab assignment and demonstrate skills in HTML, CSS & JavaScript.</p>
+        </div>
+
+        <div class="two section">
+            <div>
+                <h3>Education</h3>
+                <ul>
+                    <li>2nd PUC — XYZ College (Year)</li>
+                    <li>10th — ABC School</li>
+                </ul>
+
+                <h3>Skills</h3>
+                <div class="skills">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span>
+                </div>
+            </div>
+
+            <div>
+                <h3>Projects</h3>
+                <ul>
+                    <li>Student Registration Form — Front-end validation and printable confirmation.</li>
+                    <li>Personal Biodata page — printable resume for submission.</li>
+                </ul>
+
+                <h3>Declaration</h3>
+                <p>I declare that the information provided is true to the best of my knowledge.</p>
+            </div>
+        </div>
+
+        <div style="margin-top:20px">Place: __________ &nbsp;&nbsp; Date: __________ &nbsp;&nbsp; Signature: __________
+        </div>
+    </div>
+</body>
+
+</html>

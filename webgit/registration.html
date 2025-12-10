@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: #f6f8fb;
+            margin: 0;
+            padding: 28px;
+        }
+
+        .wrap {
+            max-width: 760px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(10, 30, 80, 0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #063a78;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: 600;
+        }
+
+        input[type=text],
+        input[type=email],
+        input[type=tel],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d6dde8;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row>div {
+            flex: 1;
+        }
+
+        .actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            background: #0b76ff;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn.secondary {
+            background: #e9eefb;
+            color: #063a78;
+        }
+
+        .result {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            background: #f1fbff;
+            border: 1px solid #d8f0ff;
+            display: none
+        }
+
+        .small {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px
+        }
+
+        @media (max-width:560px) {
+            .row {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h2>Student Registration Form</h2>
+        <p class="small">Fill details and click Submit. You can print the confirmation.</p>
+
+        <form id="regForm" onsubmit="return handleSubmit(event)">
+            <label>Full name</label>
+            <input id="name" type="text" placeholder="Your full name" required />
+
+            <div class="row">
+                <div>
+                    <label>Class / Course</label>
+                    <select id="course" required>
+                        <option value="">Select class</option>
+                        <option>1st PUC</option>
+                        <option>2nd PUC</option>
+                        <option>BCA</option>
+                        <option>B.Sc</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Roll / Reg. No</label>
+                    <input id="roll" type="text" placeholder="Registration number" />
+                </div>
+            </div>
+
+            <label>Email</label>
+            <input id="email" type="email" placeholder="name@example.com" required />
+
+            <label>Phone</label>
+            <input id="phone" type="tel" placeholder="10-digit mobile" pattern="[0-9]{10}" required />
+
+            <label>Additional notes</label>
+            <textarea id="notes" rows="3" placeholder="Optional"></textarea>
+
+            <div class="actions">
+                <button class="btn" type="submit">Submit</button>
+                <button class="btn secondary" type="button" onclick="clearForm()">Clear</button>
+                <div style="margin-left:auto;color:#666;font-size:13px">Status: <span id="status">Not submitted</span>
+                </div>
+            </div>
+        </form>
+
+        <div id="result" class="result" aria-live="polite">
+            <h3>Registration Confirmation</h3>
+            <p id="confirmText"></p>
+            <p class="small">Ticket/ID: <strong id="ticketId"></strong></p>
+            <button class="btn" onclick="window.print()">Print Confirmation</button>
+        </div>
+    </div>
+
+    <script>
+        function generateTicketId() {
+            const t = Date.now().toString(36).slice(-6).toUpperCase();
+            const r = Math.floor(Math.random() * 900 + 100);
+            return 'WT' + t + r;
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const course = document.getElementById('course').value;
+            const roll = document.getElementById('roll').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+
+            // simple validation
+            if (!name || !course || !email || !phone) {
+                alert('Please fill required fields.');
+                return false;
+            }
+            if (!/^\d{10}$/.test(phone)) {
+                alert('Phone must be 10 digits.');
+                return false;
+            }
+
+            const ticket = generateTicketId();
+            const confirmText = `
+    Name: ${name} <br/>
+    Course: ${course} <br/>
+    Reg No: ${roll || '-'} <br/>
+    Email: ${email} <br/>
+    Phone: ${phone} <br/>
+    Notes: ${notes || '-'}
+  `;
+            document.getElementById('confirmText').innerHTML = confirmText;
+            document.getElementById('ticketId').textContent = ticket;
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('status').textContent = 'Submitted';
+            // optionally save to localStorage to simulate storage
+            const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+            submissions.push({ id: ticket, name, course, roll, email, phone, notes, ts: new Date().toISOString() });
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+            return false;
+        }
+
+        function clearForm() {
+            document.getElementById('regForm').reset();
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('status').textContent = 'Not submitted';
+        }
+    </script>
+</body>
+
+</html>

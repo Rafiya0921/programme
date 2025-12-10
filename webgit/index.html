@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Web Tech Lab - Assignment</title>
+    <style>
+        :root {
+            --accent: #0b76ff;
+            --muted: #666;
+            --card: #fff;
+            --bg: #f4f7fb;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Arial, sans-serif;
+            background: var(--bg);
+            color: #111;
+        }
+
+        header {
+            background: linear-gradient(90deg, #063a78, #0b76ff);
+            color: #fff;
+            padding: 28px 20px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 28px auto;
+            padding: 0 18px;
+        }
+
+        h1 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        p.lead {
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(11, 117, 255, 0.06);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            margin: 36px 0;
+            color: var(--muted);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Web Tech Lab — Assignment Submission</h1>
+            <p class="lead">Registration form, Bio-data (Resume) & Website design — sample project</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="grid">
+            <div class="card">
+                <h3>Registration Form</h3>
+                <p>Student registration form with validation and printable confirmation.</p>
+                <p><a class="btn" href="registration.html" target="_blank">Open Registration</a></p>
+            </div>
+
+            <div class="card">
+                <h3>Bio-data / Resume</h3>
+                <p>Printable biodata page you can edit with your details.</p>
+                <p><a class="btn" href="biodata.html" target="_blank">Open Biodata</a></p>
+            </div>
+
+            <div class="card">
+                <h3>Project Files</h3>
+                <p>Push these files to GitHub as a public repository and include screenshots & printouts.</p>
+                <p><a class="btn" href="frontsheet.html" target="_blank">Front sheet (print)</a></p>
+            </div>
+        </div>
+
+        <section style="margin-top:26px" class="card">
+            <h3>How to submit</h3>
+            <ol>
+                <li>Test all pages locally by opening them in a browser.</li>
+                <li>Take screenshots of each page (instructions below).</li>
+                <li>Create a GitHub repo and push these files (commands below).</li>
+                <li>Print the pages and attach them with front sheet for your stick file.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        &copy; Web Tech Lab — Assignment
+    </footer>
+</body>
+
+</html>
